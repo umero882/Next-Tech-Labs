@@ -294,6 +294,31 @@ export const projects = [
   // TIER 3 — BREADTH
   // ────────────────────────────────────────────────────────
   {
+    id: 'appshots',
+    code: 'P-21',
+    name: 'AppShots',
+    tagline: 'App Store and Google Play screenshots, designed in the browser and exported pixel-exact.',
+    description:
+      'A web studio for store listings. Drop in raw screenshots, pick a device frame and a template, and export every required App Store and Google Play size in one go — at the exact pixel dimensions the stores accept, with fonts embedded so nothing shifts on export. A React SPA over a zero-dependency Node server that proxies Claude for headline copy and background ideas, Firebase for auth and projects, and Stripe for Free / Pro / Team billing.',
+    category: 'ai-saas',
+    status: 'live',
+    year: 2026,
+    client: 'Internal — NextechLabs',
+    stack: ['React 18', 'Vite', 'Tailwind CSS', 'Node.js', 'Firebase Auth', 'Firestore', 'Stripe', 'Claude API', 'Coolify'],
+    highlights: [
+      'Exports at the exact dimensions Apple and Google accept — a one-pixel miss is a rejected upload, so the renderer pins the canvas to the store size',
+      'One design, every size: renders a set across all required iPhone, iPad and Android sizes and downloads them as a single zip',
+      'AI copywriter — four headline + subheading ideas per screen, or one per screen for the whole set, written in the language being edited; it reads the screenshot itself when there is one',
+      'AI background concepts from a GitHub repo or a brief, plus a 250-icon library, patterns, photoreal frames and live WebGL 3D devices',
+      'Localization sets: captions translated into 24 store languages, with RTL handled for Arabic and Hebrew',
+      'Team workspaces — five seats, roles, a shared library and a brand kit; entitlement is server-owned and Stripe is the source of truth',
+      'Every AI call is metered per plan and per day behind Firebase ID tokens, with an instance-wide ceiling as the backstop',
+    ],
+    links: { live: 'https://appshotspreview.com' },
+    featured: true,
+    cover: { type: 'mesh', tokens: ['#6366F1', '#8B5CF6', '#0B0B12'] },
+  },
+  {
     id: 'brandforge',
     code: 'P-08',
     name: 'BrandForge',
