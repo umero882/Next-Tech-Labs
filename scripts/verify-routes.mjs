@@ -48,6 +48,8 @@ const SITEMAP_REQUIRED = [
   '/projects/first-bite/about',
   '/projects/first-bite/contact',
   '/projects/sunnah-habit-tracker',
+  '/projects/sunnah-habit-tracker/contact',
+  '/projects/ethiopian-maids/contact',
   '/projects/herbora',
   '/projects/herbora/contact',
 ];

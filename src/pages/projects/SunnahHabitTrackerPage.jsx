@@ -24,7 +24,7 @@ import { SectionLabel } from '@/components/ui/SectionLabel';
 import { StatusDot } from '@/components/ui/StatusDot';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { useSeo } from '@/hooks/useSeo';
-import { sunnahHabitSeo } from '@/lib/routeSeo';
+import { sunnahHabitApp, sunnahHabitSeo } from '@/lib/routeSeo';
 import { fadeUp, stagger } from '@/lib/motion';
 
 const ASSET = (n) => `/projects/sunnah-habit-tracker/${n}`;
@@ -33,13 +33,22 @@ const ASSET = (n) => `/projects/sunnah-habit-tracker/${n}`;
 const LEGAL = 'https://sunnah.nextechlabs.tech';
 
 /**
- * Store badges for an app that is in closed testing on both platforms.
+ * Store badges, fed from `data/projects.js` so the page cannot drift from the card.
  *
- * No URLs are passed on purpose: `StoreBadges` renders its grayscale
- * "Coming soon" state, which is the honest slot until a public listing exists.
+ * Live on the App Store since 2026-09-16; Google Play has no public listing yet,
+ * so that slot renders the grayscale "Coming soon" state until `links.playStore`
+ * is set in the data.
  */
 function SunnahBadges(props) {
-  return <StoreBadges appName="Sunnah Habit Tracker" {...props} />;
+  const { appStore, playStore } = sunnahHabitApp()?.links ?? {};
+  return (
+    <StoreBadges
+      appName="Sunnah Habit Tracker"
+      appStore={appStore}
+      playStore={playStore}
+      {...props}
+    />
+  );
 }
 
 const features = [
@@ -212,10 +221,10 @@ export default function SunnahHabitTrackerPage() {
                   P-20
                 </span>
                 <StatusDot
-                  status="beta"
+                  status="live"
                   className="px-2.5 py-1 rounded-md bg-bg-secondary border border-border"
                 />
-                <Badge variant="muted">In closed testing — iOS + Android</Badge>
+                <Badge variant="success">Live on the App Store · Android soon</Badge>
               </motion.div>
 
               <motion.div variants={fadeUp} className="mt-7">
@@ -262,7 +271,7 @@ export default function SunnahHabitTrackerPage() {
               </motion.div>
 
               <motion.dl variants={fadeUp} className="mt-12 grid grid-cols-3 gap-x-6 gap-y-2 max-w-lg">
-                <Stat k="Platform" v="iOS + Android" />
+                <Stat k="Platform" v="iOS · Android soon" />
                 <Stat k="Course" v="51 lessons" />
                 <Stat k="Reciters" v="24" />
               </motion.dl>
@@ -538,7 +547,7 @@ export default function SunnahHabitTrackerPage() {
                   ))}
                 </div>
                 <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
-                  <SpecRow k="Status" v={<StatusDot status="beta" />} />
+                  <SpecRow k="Status" v={<StatusDot status="live" />} />
                   <SpecRow k="Year" v="2026" mono />
                   <SpecRow k="Languages" v="English + العربية (RTL)" />
                   <SpecRow k="Author" v="Next Tech Labs" />

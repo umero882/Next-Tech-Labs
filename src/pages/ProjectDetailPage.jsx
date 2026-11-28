@@ -6,6 +6,7 @@ import { Container } from '@/components/ui/Container';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { StatusDot } from '@/components/ui/StatusDot';
+import { StoreBadges } from '@/components/ui/StoreBadges';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { ProjectGrid } from '@/components/projects/ProjectGrid';
 import { projects } from '@/data/projects';
@@ -59,6 +60,12 @@ export default function ProjectDetailPage() {
   const related = sortShowcase(
     projects.filter((p) => p.id !== project.id && p.category === project.category),
   ).slice(0, 3);
+
+  // The navbar's "Get the app" CTA links to #get-the-app whenever either store
+  // URL is set, so the aside below must carry the badges in exactly that case.
+  // A store without a listing yet renders StoreBadges' "Coming soon" slot.
+  const { appStore, playStore } = project.links ?? {};
+  const hasStoreListing = Boolean(appStore || playStore);
 
   return (
     <>
@@ -153,6 +160,13 @@ export default function ProjectDetailPage() {
                 ))}
               </div>
             </div>
+
+            {hasStoreListing && (
+              <div>
+                <p className="label-mono text-text-muted mb-3">Get the app</p>
+                <StoreBadges appName={project.name} appStore={appStore} playStore={playStore} />
+              </div>
+            )}
 
             {project.links?.live && (
               <a

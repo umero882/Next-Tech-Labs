@@ -75,6 +75,12 @@ _Move items here when started, move out when done._
 - ✅ **Fixed `buildMobileAppJsonLd` hard-coding `operatingSystem: 'iOS, Android'`.** New `operatingSystemFor()` names only the platforms with a public listing, so Herbora's JSON-LD says `iOS`. Before any listing exists it still says both, so First Bite's and Sunnah's output is byte-identical. 3 new tests; suite 51/51.
 - ✅ SEO: `herboraSeo()` (`EducationalApplication`, matching the store category) added to `prerenderRoutes()`; `verify-routes.mjs` now requires `/projects/herbora` and `/projects/herbora/contact`. Build green, `npm run verify` all-pass. Page chunk 25 KB (7.6 KB gzipped); initial JS 117 KB gzipped, budget 180 KB. Checked in a browser against the production build: no console errors, no horizontal overflow, all six screenshots load, contact form routes to `support@herbora.tech`.
 - ⚠️ Adding a twelfth featured project moves Quran Teacher AI (`beta`) off the six-card home grid in favour of Herbora (`live`).
+- ✅ **Store links brought in line with the stores** (the owner gave the rule in chat: link every public listing, keep "Coming soon" for any store without one, leave apps that aren't public untouched):
+  - **Sunnah Habit Tracker → `live`**, `links.appStore` set (`id6787725612`, public since 2026-09-16). The Play slot stays "Coming soon" because `com.nextechlabs.sunnah` still returns 404. The hero badge now reads "Live on the App Store · Android soon"; `SunnahBadges` reads from the data like `HerboraBadges`; the meta description no longer promises Android; and the JSON-LD now says `iOS` with one `installUrl`.
+  - **Ethiopian Maids**: both store links set (`id6762796104`, `com.ethiopianmaids.app`), plus a highlight.
+  - **`ProjectDetailPage` now renders `StoreBadges`** in the `#get-the-app` aside whenever a project has either store URL. Without it, Ethiopian Maids' new nav "Get the app" CTA would have scrolled to an aside with nothing to download. Projects with no store URL render exactly as before.
+  - Checked and left alone: the `com.ethiopianmaids.admin` app is not public on either store, and no separate Maid Book listing exists.
+  - `verify-routes.mjs` now requires `/projects/sunnah-habit-tracker/contact` and `/projects/ethiopian-maids/contact`. Suite 51/51; verify all-pass. In a browser, Ethiopian Maids shows both linked badges under "Get the app" and Sunnah shows App Store linked + Play "Coming soon".
 
 ### 2026-08-24
 - ✅ **Added Sunnah Habit Tracker (`sunnah-habit-tracker`, P-20) to `data/projects.js`** — Islamic habit-building app, `mobile` category, `beta`, featured. Sourced from the repo at `C:\dev\Projects\Sunnah Habit Tracker` (README phase log, `docs/PRD.md`, `docs/RELEASE.md`, `docs/RELEASE_NOTES.md`, `apps/mobile/app.json`, 279 commits) — every number on the page comes from that tree or from the app's own screens, none from guesswork.
@@ -143,6 +149,12 @@ _Move items here when started, move out when done._
 ## Decisions log
 
 > Capture every non-obvious technical or design decision so future-you / future-AI doesn't redebate it.
+
+### 2026-11-28 — Sunnah Habit Tracker flips to `live` (reverses 2026-08-24)
+**Context**: The 2026-08-24 decision kept Sunnah at `beta` because neither listing was public. Re-checked today: the App Store listing has been public since 2026-09-16; Google Play still 404s.
+**Decision**: `status: 'live'`, App Store linked, Play "Coming soon". This is the reversal path that entry described, applied as written.
+**Why**: Same rule in both directions — the label follows the public listing. The site had understated a shipped app for over two months because nothing re-checked it. The page now reads its badges from `data/projects.js`, so the next change is one line.
+**Reversal cost**: Trivial.
 
 ### 2026-11-28 — Herbora ships `live` with only the App Store linked
 **Context**: The App Store listing is public (released 2026-11-10). Google Play production access was applied for twice (2026-09-27, 2026-10-15), and `play.google.com/...?id=com.nextechlabs.herbora` returns 404.
@@ -240,9 +252,10 @@ _Things knowingly deferred. Each entry has an owner and an exit criterion._
 - **Prerender covers First Bite routes only** — `/`, `/projects`, `/about` and the rest still serve the site-wide defaults. Extend `prerenderRoutes()` in `lib/routeSeo.js` when another page needs its own preview. Owner: tech lead.
 - **No 1200×630 OG art** — social cards currently reuse square assets (`/intro-poster.png`, the First Bite icon), which platforms crop. Herbora is the one exception since 2026-11-28 (`/projects/herbora-og.jpg`, cropped from its App Store header). Exit when the M2 OG-image generator lands; `SITE.defaultImage` in `lib/seo.js` is the single swap point. Owner: design.
 - **Herbora's Google Play badge is a placeholder** — production access is pending, so `links.playStore` is unset and the badge shows "Coming soon". Exit when `play.google.com/store/apps/details?id=com.nextechlabs.herbora` returns 200: set `links.playStore`, update the hero badge and the "Platforms" spec row. Owner: product.
-- **Ethiopian Maids has no store links** — found 2026-11-28: live on the App Store (`id6762796104`) and Google Play (`com.ethiopianmaids.app`), but its entry has `links: {}`, so the card shows no way to install it. Exit: fill `links.appStore` / `links.playStore`. Owner: product.
+- ~~**Ethiopian Maids has no store links**~~ — **resolved 2026-11-28**: both links set, badges render on the generic detail page.
+- **Store state is checked by hand** — the site understated Sunnah for over two months and missed Herbora entirely. A one-call check exists (`itunes.apple.com/lookup?id=1871167876&entity=software` lists every public iOS app on the account; Play needs one request per package). Exit: re-run it whenever touching a project entry, or script it into `verify` if launches speed up. Owner: product.
 - **Blog posts statically imported** — all five prose modules load in one chunk (16 KB gzipped). Exit at ~20 posts: switch `postModules` in `BlogPostPage.jsx` to `lazy()`. Owner: tech lead.
-- **Sunnah Habit Tracker store badges are placeholders — and now out of date.** Re-checked 2026-11-28: the App Store listing (`id6787725612`) has been **public since 2026-09-16**, and Google Play still returns 404. The exit condition below is already met for iOS, and the site still says `beta` / "In closed testing". Exit when either store listing goes public: set `links.appStore` / `links.playStore`, pass them to `SunnahBadges`, flip `status` to `live`, re-run `npm run sitemap`. Owner: product.
+- **Sunnah Habit Tracker's Google Play badge is a placeholder.** The iOS half was resolved 2026-11-28 (App Store linked, `status: 'live'`). Play still returns 404, so that slot shows "Coming soon". Exit when `com.nextechlabs.sunnah` goes public: set `links.playStore` (the page's badges read it), change the hero badge and the Platform stat. Original entry: set `links.appStore` / `links.playStore`, pass them to `SunnahBadges`, flip `status` to `live`, re-run `npm run sitemap`. Owner: product.
 - **No automated test suite** — acceptable while site is single-author and content-only. Add Vitest + React Testing Library if interactive features grow (filter, search, modal flows). Owner: tech lead.
 
 ---

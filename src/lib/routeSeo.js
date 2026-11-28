@@ -104,7 +104,7 @@ export function sunnahHabitSeo() {
   return {
     title: `Sunnah Habit Tracker — Islamic Habit, Prayer Times & Qur'an App${SUFFIX}`,
     description:
-      "Sunnah Habit Tracker is a free iOS and Android app for daily Sunnah practice: habit streaks, on-device prayer times, the full Qur'an with 24 reciters, and a Qa'idah and Tajweed course that listens to your recitation.",
+      "Sunnah Habit Tracker is a free app for daily Sunnah practice, live on the App Store with Android coming soon: habit streaks, on-device prayer times, the full Qur'an with 24 reciters, and a Qa'idah course that listens to your recitation.",
     path: '/projects/sunnah-habit-tracker',
     image: '/projects/sunnah-habit-tracker-icon.png',
     keywords: [

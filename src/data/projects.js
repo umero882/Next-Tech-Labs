@@ -105,8 +105,12 @@ export const projects = [
       'Hasura GraphQL data graph with row-level permissions per role',
       'Production-grade ops: docker-compose stack, PM2 ecosystem, incident runbooks, load-test reports',
       'Same monorepo conventions as Maid Book — domain layer reused across web and mobile',
+      'The mobile app is live on the App Store and Google Play',
     ],
-    links: {},
+    links: {
+      appStore: 'https://apps.apple.com/us/app/ethiopian-maids/id6762796104',
+      playStore: 'https://play.google.com/store/apps/details?id=com.ethiopianmaids.app',
+    },
     featured: true,
     cover: { type: 'image', image: '/projects/ethiopian-maids.png', size: 'contain' },
   },
@@ -253,7 +257,7 @@ export const projects = [
     description:
       "A bilingual iOS and Android app for building consistent Sunnah practice. Daily habits carry streaks and XP; the five prayers are tracked against prayer times computed on the device; a full Qur'an reader ships 24 reciters with per-ayah audio; and a 25-module Qa'idah and Tajweed course listens to recorded recitation and tells the learner what it heard. Built on an Expo SDK 57 pnpm monorepo — SuperTokens auth, a Hasura GraphQL graph over PostgreSQL, offline-first check-ins through a durable mutation queue, and English/Arabic with full RTL from the first commit.",
     category: 'mobile',
-    status: 'beta',
+    status: 'live',
     year: 2026,
     client: 'Internal — NextechLabs',
     stack: [
@@ -277,9 +281,11 @@ export const projects = [
       'Ask answers from a curated corpus of 500+ verses, graded hadith, duas, and lessons — it cites every source and returns "not covered" instead of inventing one',
       "Qur'an reader with 24 reciters, background audio that survives a locked screen, switchable translations, and continue-where-you-left-off",
       'English and Arabic with full RTL, and a WCAG AA contrast floor enforced as a unit test',
-      'In closed testing on both stores — App Store Connect record live, Android closed-testing track submitted',
+      'Live on the App Store since September 2026; the Google Play listing is coming soon',
     ],
-    links: {},
+    links: {
+      appStore: 'https://apps.apple.com/us/app/sunnah-habit-tracker/id6787725612',
+    },
     support: {
       // The address the app's own legal site and store listings already publish.
       // Different domain from First Bite's help@nextechlabs.org on purpose.
