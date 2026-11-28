@@ -124,6 +124,21 @@ export function buildBlogJsonLd({ path, name, description, posts = [] }) {
 }
 
 /**
+ * The platforms an app installs on, read from its public listings.
+ *
+ * Structured data has to match the page: an iOS-only app whose JSON-LD says
+ * "iOS, Android" is a claim Google can check against the missing Play listing.
+ * Before any listing exists the app is built for both, so both are named.
+ *
+ * @param {{appStore?: string, playStore?: string}} app
+ * @returns {string}
+ */
+export function operatingSystemFor({ appStore, playStore }) {
+  const listed = [appStore && 'iOS', playStore && 'Android'].filter(Boolean);
+  return listed.length ? listed.join(', ') : 'iOS, Android';
+}
+
+/**
  * SoftwareApplication schema for a store-listed mobile app. Drives the app
  * knowledge panel and lets the store links surface as sitelinks.
  *
@@ -140,7 +155,7 @@ export function buildMobileAppJsonLd(app) {
     name: app.name,
     description: app.description,
     applicationCategory: app.category || 'HealthApplication',
-    operatingSystem: 'iOS, Android',
+    operatingSystem: operatingSystemFor(app),
     url: absoluteUrl(app.path),
     image: absoluteUrl(app.image || SITE.defaultImage),
     // Omitted entirely before a listing exists — an empty installUrl array is a

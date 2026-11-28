@@ -174,7 +174,7 @@ React Router 7 declarative mode. Routes registered in `App.jsx`.
 |---|---|---|
 | `/` | `HomePage` | Hero + featured projects + services preview + CTA |
 | `/projects` | `ProjectsPage` | Full filterable grid |
-| `/projects/:id` | `ProjectDetailPage` | Single project deep-dive (delegates to a custom page for `password-manager` / `first-bite`) |
+| `/projects/:id` | `ProjectDetailPage` | Single project deep-dive (delegates to a custom page for `password-manager` / `first-bite` / `sunnah-habit-tracker` / `herbora` via its `customPages` map) |
 | `/blog` | `BlogPage` | Article index. SEO surface for the First Bite app. |
 | `/blog/:slug` | `BlogPostPage` | Article. Metadata from `data/blog.js`, prose from `pages/blog/posts/<slug>.jsx`. |
 | `/services` | `ServicesPage` | What we offer |

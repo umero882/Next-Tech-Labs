@@ -10,8 +10,8 @@
 | Metric | Value |
 |---|---|
 | Phase | M3 — Distribution |
-| Last updated | 2026-08-24 |
-| Next milestone | Submit `sitemap.xml` to Google Search Console + Bing |
+| Last updated | 2026-11-28 |
+| Next milestone | Submit `sitemap.xml` in Google Search Console (property verified 2026-11-28) + Bing |
 | Live URL | https://nextechlabs.org |
 | Lighthouse (Mobile) | _not measured yet — capture on first deploy_ |
 
@@ -42,6 +42,7 @@
 - [ ] Custom domain: nexttechlabs.com (or .ae if AE-targeted)
 - [ ] Configure 301 redirects from old paths if any
 - [x] Generate `sitemap.xml` + `robots.txt` (2026-08-15 — `scripts/generate-sitemap.mjs`, runs on `prebuild`)
+- [x] Verify `nextechlabs.org` in Google Search Console (2026-11-28 — HTML-file method, `public/googleeb75106204844a1b.html`; keep the file, Google re-checks it)
 - [ ] **Submit sitemap.xml to Google Search Console + Bing** ← next SEO action, needs account access
 - [x] Add JSON-LD (2026-08-15 — `BlogPosting`, `FAQPage`, `BreadcrumbList`, `MobileApplication`, `Blog`)
 - [ ] Add JSON-LD `Organization` schema on the home/about pages
@@ -64,6 +65,16 @@ _Move items here when started, move out when done._
 ---
 
 ## Done log
+
+### 2026-11-28
+- ✅ **Google Search Console verification** — `public/googleeb75106204844a1b.html` ships byte-for-byte from Google's download; `try_files $uri` serves it ahead of the SPA fallback. Deployed (`081677b`, deployment `icf9aemqel6o2qur2csxgc78`) and verified live as the 53-byte token body, not the 200-status SPA shell.
+- ✅ **Audited every app's store state against the site.** The Apple developer lookup (`itunes.apple.com/lookup?id=1871167876&entity=software`) lists five public iOS apps. Two were missing from or wrong on the site: **Herbora** (live 2026-11-10, not on the site at all) and **Sunnah Habit Tracker** (live on the App Store since 2026-09-16, still labelled `beta`). Ethiopian Maids is live on both stores but its entry carries no store links. Sunnah and Ethiopian Maids are logged under Tech debt below.
+- ✅ **Added Herbora (`herbora`, P-22) to `data/projects.js`** — traditional plant medicine app, `mobile`, `live`, featured. Sourced from the repo at `C:\dev\Herbora` (`docs/STORE_LISTING.md`, `docs/RELEASE_NOTES.md`, `docs/REGULATORY.md`, `server/ai-proxy/index.js`, `data/plants` + `data/remedies`, 204 commits). Every number on the page comes from that tree: 229 tradition entries (226 unique species, shown as "220+"), 98 remedies, 258 credited photographs, the 55% re-rank threshold.
+- ✅ **Built the showcase page** (`pages/projects/HerboraPage.jsx`, registered in `ProjectDetailPage` customPages) — hero, a three-tile screen band, six-feature grid, two deep dives (the identification reviewer that can only re-rank, and red-flag escalation), a claims-integrity dossier, free vs Premium with the licensing API, build spec, legal row linking out to `herbora.tech`, CTA. Store badges read from `data/projects.js` via `herboraApp()`, so the Play slot shows "Coming soon" until a URL is added there.
+- ✅ **Assets** in `public/projects/herbora/` — six real Android screenshots from `web/assets/shot-*.jpg`, all used. The seventh (Profile) was left out because it shows the signed-in account name with a typo. A 512×512 icon (57 KB, resized from the 637 KB `icon.png`) and **the site's first real 1200×630 OG image**, `herbora-og.jpg` (63 KB), cropped from the App Store product-page header.
+- ✅ **Fixed `buildMobileAppJsonLd` hard-coding `operatingSystem: 'iOS, Android'`.** New `operatingSystemFor()` names only the platforms with a public listing, so Herbora's JSON-LD says `iOS`. Before any listing exists it still says both, so First Bite's and Sunnah's output is byte-identical. 3 new tests; suite 51/51.
+- ✅ SEO: `herboraSeo()` (`EducationalApplication`, matching the store category) added to `prerenderRoutes()`; `verify-routes.mjs` now requires `/projects/herbora` and `/projects/herbora/contact`. Build green, `npm run verify` all-pass. Page chunk 25 KB (7.6 KB gzipped); initial JS 117 KB gzipped, budget 180 KB. Checked in a browser against the production build: no console errors, no horizontal overflow, all six screenshots load, contact form routes to `support@herbora.tech`.
+- ⚠️ Adding a twelfth featured project moves Quran Teacher AI (`beta`) off the six-card home grid in favour of Herbora (`live`).
 
 ### 2026-08-24
 - ✅ **Added Sunnah Habit Tracker (`sunnah-habit-tracker`, P-20) to `data/projects.js`** — Islamic habit-building app, `mobile` category, `beta`, featured. Sourced from the repo at `C:\dev\Projects\Sunnah Habit Tracker` (README phase log, `docs/PRD.md`, `docs/RELEASE.md`, `docs/RELEASE_NOTES.md`, `apps/mobile/app.json`, 279 commits) — every number on the page comes from that tree or from the app's own screens, none from guesswork.
@@ -132,6 +143,18 @@ _Move items here when started, move out when done._
 ## Decisions log
 
 > Capture every non-obvious technical or design decision so future-you / future-AI doesn't redebate it.
+
+### 2026-11-28 — Herbora ships `live` with only the App Store linked
+**Context**: The App Store listing is public (released 2026-11-10). Google Play production access was applied for twice (2026-09-27, 2026-10-15), and `play.google.com/...?id=com.nextechlabs.herbora` returns 404.
+**Decision**: `status: 'live'` and `links: { appStore }` only. The hero reads "Live on the App Store · Android soon" (First Bite's wording before its Play launch), and the Play badge renders the grayscale "Coming soon" state. The JSON-LD `operatingSystem` says `iOS`.
+**Why**: Measured, not assumed — the same check that kept Sunnah at `beta`. Something installable on one platform is live; claiming the second platform before its listing exists is not.
+**Reversal cost**: Trivial. Add `links.playStore` in `data/projects.js`; the badge, the JSON-LD and the nav CTA all read from it. Then change the hero badge copy and the "Platforms" spec row.
+
+### 2026-11-28 — Herbora's legal pages stay on herbora.tech
+**Context**: Same question as Sunnah on 2026-08-24.
+**Decision**: Link out to `herbora.tech/{support,privacy,terms,delete-account}`. All four were verified 200, and unknown paths 404 properly.
+**Why**: Those are the URLs both store listings and the app itself point at. A second copy here would drift.
+**Reversal cost**: Low.
 
 ### 2026-08-24 — Sunnah Habit Tracker ships as `beta` with placeholder store badges
 **Context**: The app is finished (all 14 roadmap phases, v1.0, iOS and Android builds run) and the obvious move was to list it `live` like First Bite.
@@ -215,9 +238,11 @@ _Things knowingly deferred. Each entry has an owner and an exit criterion._
 - **No analytics** — by design, but if a marketing need emerges, choose privacy-first (Plausible / Umami self-hosted on the existing VPS), not GA. Owner: product.
 - **No prerendered body HTML** — `<head>` is prerendered for the 7 First Bite routes (2026-08-17), so titles, OG tags and JSON-LD are in the raw HTML. The **body** is still `<div id="root"></div>`, so a JS-less reader gets metadata but not the article prose. Fine for link unfurls and for Google (which renders). Exit if AI-answer-engine crawlers become a meaningful traffic source — that needs `react-dom/server` and a hydration pass, a materially bigger change. Owner: product.
 - **Prerender covers First Bite routes only** — `/`, `/projects`, `/about` and the rest still serve the site-wide defaults. Extend `prerenderRoutes()` in `lib/routeSeo.js` when another page needs its own preview. Owner: tech lead.
-- **No 1200×630 OG art** — social cards currently reuse square assets (`/intro-poster.png`, the First Bite icon), which platforms crop. Exit when the M2 OG-image generator lands; `SITE.defaultImage` in `lib/seo.js` is the single swap point. Owner: design.
+- **No 1200×630 OG art** — social cards currently reuse square assets (`/intro-poster.png`, the First Bite icon), which platforms crop. Herbora is the one exception since 2026-11-28 (`/projects/herbora-og.jpg`, cropped from its App Store header). Exit when the M2 OG-image generator lands; `SITE.defaultImage` in `lib/seo.js` is the single swap point. Owner: design.
+- **Herbora's Google Play badge is a placeholder** — production access is pending, so `links.playStore` is unset and the badge shows "Coming soon". Exit when `play.google.com/store/apps/details?id=com.nextechlabs.herbora` returns 200: set `links.playStore`, update the hero badge and the "Platforms" spec row. Owner: product.
+- **Ethiopian Maids has no store links** — found 2026-11-28: live on the App Store (`id6762796104`) and Google Play (`com.ethiopianmaids.app`), but its entry has `links: {}`, so the card shows no way to install it. Exit: fill `links.appStore` / `links.playStore`. Owner: product.
 - **Blog posts statically imported** — all five prose modules load in one chunk (16 KB gzipped). Exit at ~20 posts: switch `postModules` in `BlogPostPage.jsx` to `lazy()`. Owner: tech lead.
-- **Sunnah Habit Tracker store badges are placeholders** — both listings are in closed testing, so the page ships the grayscale "Coming soon" pair and `links: {}`. Exit when either store listing goes public: set `links.appStore` / `links.playStore`, pass them to `SunnahBadges`, flip `status` to `live`, re-run `npm run sitemap`. Owner: product.
+- **Sunnah Habit Tracker store badges are placeholders — and now out of date.** Re-checked 2026-11-28: the App Store listing (`id6787725612`) has been **public since 2026-09-16**, and Google Play still returns 404. The exit condition below is already met for iOS, and the site still says `beta` / "In closed testing". Exit when either store listing goes public: set `links.appStore` / `links.playStore`, pass them to `SunnahBadges`, flip `status` to `live`, re-run `npm run sitemap`. Owner: product.
 - **No automated test suite** — acceptable while site is single-author and content-only. Add Vitest + React Testing Library if interactive features grow (filter, search, modal flows). Owner: tech lead.
 
 ---

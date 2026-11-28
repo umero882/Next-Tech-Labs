@@ -289,6 +289,51 @@ export const projects = [
     featured: true,
     cover: { type: 'image', image: '/projects/sunnah-habit-tracker-icon.png', size: 'contain' },
   },
+  {
+    id: 'herbora',
+    code: 'P-22',
+    name: 'Herbora',
+    tagline: 'Identify a medicinal plant, see how five traditions use it, read the evidence.',
+    description:
+      'An iOS app for studying traditional plant medicine. Photograph a plant and Herbora identifies it, shows how Ayurveda, Chinese Medicine, Islamic Medicine, African Herbal and European Folk herbalism have used it, and grades every use against modern research — strong, moderate, limited, or traditional use only. A wellness journal syncs steps, sleep and water from Apple Health, and every remedy idea is screened against the user\'s pregnancy status, conditions and medications. Built on Expo SDK 56 with Firebase Auth, a Hasura GraphQL knowledge graph over PostgreSQL, RevenueCat subscriptions, and a Node proxy that holds every vendor key: Plant.id identifies, Pl@ntNet covers an outage, and Claude vision re-ranks a weak result.',
+    category: 'mobile',
+    status: 'live',
+    year: 2026,
+    client: 'Internal — NextechLabs',
+    stack: [
+      'Expo SDK 56',
+      'React Native',
+      'TypeScript',
+      'Firebase Auth',
+      'Hasura GraphQL',
+      'PostgreSQL',
+      'Plant.id',
+      'Claude API',
+      'RevenueCat',
+      'HealthKit',
+      'Sentry',
+    ],
+    highlights: [
+      'Camera identification through a server-side proxy — Plant.id v3 first, Pl@ntNet as the fallback, and the confidence plus the closest alternatives shown on every result',
+      'Below 55% confidence a Claude vision pass re-ranks Plant.id\'s own candidates — it is never asked what the plant is, so it cannot invent a species',
+      'Five traditions in one catalogue: 220+ plants and 98 remedies across Ayurveda, Chinese, Islamic, African and European Folk medicine',
+      'Every use carries an evidence grade — strong, moderate, limited, or traditional use only — with the references behind it',
+      'Guidance screened against pregnancy, conditions and medications; red-flag symptoms return "seek medical care" instead of a remedy',
+      'All 258 plant photographs freely licensed, mirrored and credited — a non-commercial licence fails the build',
+      'Live on the App Store since November 2026; Google Play production access pending',
+    ],
+    links: {
+      appStore: 'https://apps.apple.com/us/app/herbora-plant-medicine/id6787764170',
+    },
+    support: {
+      // The address both store listings and herbora.tech publish. There is no
+      // privacy@ mailbox on that domain — privacy requests route here too.
+      email: 'support@herbora.tech',
+      formKey: null,
+    },
+    featured: true,
+    cover: { type: 'image', image: '/projects/herbora-icon.png', size: 'contain' },
+  },
 
   // ────────────────────────────────────────────────────────
   // TIER 3 — BREADTH

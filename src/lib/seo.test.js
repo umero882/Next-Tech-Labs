@@ -1,7 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { toIsoDateTime, buildArticleJsonLd, absoluteUrl } from './seo.js';
+import {
+  toIsoDateTime,
+  buildArticleJsonLd,
+  buildMobileAppJsonLd,
+  absoluteUrl,
+  operatingSystemFor,
+} from './seo.js';
 
 test('toIsoDateTime widens a bare date to ISO 8601 with an offset', () => {
   // Google's Rich Results Test flags a bare YYYY-MM-DD on datePublished as
@@ -38,6 +44,34 @@ test('buildArticleJsonLd emits validated datetimes', () => {
 test('buildArticleJsonLd falls back to published when never updated', () => {
   const ld = buildArticleJsonLd({ title: 'T', description: 'D', path: '/x', published: '2026-07-06' });
   assert.equal(ld.dateModified, '2026-07-06T00:00:00+00:00');
+});
+
+test('operatingSystemFor names only the platforms with a public listing', () => {
+  // Herbora: live on the App Store, Google Play production access pending.
+  assert.equal(operatingSystemFor({ appStore: 'https://apps.apple.com/x' }), 'iOS');
+  assert.equal(operatingSystemFor({ playStore: 'https://play.google.com/x' }), 'Android');
+  assert.equal(
+    operatingSystemFor({ appStore: 'https://apps.apple.com/x', playStore: 'https://play.google.com/x' }),
+    'iOS, Android',
+  );
+});
+
+test('operatingSystemFor names both platforms before any listing exists', () => {
+  assert.equal(operatingSystemFor({}), 'iOS, Android');
+});
+
+test('buildMobileAppJsonLd for an iOS-only app claims iOS and links one store', () => {
+  const ld = buildMobileAppJsonLd({
+    name: 'Herbora',
+    description: 'D',
+    path: '/projects/herbora',
+    appStore: 'https://apps.apple.com/x',
+    category: 'EducationalApplication',
+  });
+
+  assert.equal(ld.operatingSystem, 'iOS');
+  assert.equal(ld.applicationCategory, 'EducationalApplication');
+  assert.deepEqual(ld.installUrl, ['https://apps.apple.com/x']);
 });
 
 test('absoluteUrl leaves absolute URLs untouched', () => {

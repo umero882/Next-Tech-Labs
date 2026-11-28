@@ -17,6 +17,7 @@ const customPages = {
   'password-manager': lazy(() => import('@/pages/projects/PasswordManagerPage')),
   'first-bite': lazy(() => import('@/pages/projects/FirstBitePage')),
   'sunnah-habit-tracker': lazy(() => import('@/pages/projects/SunnahHabitTrackerPage')),
+  herbora: lazy(() => import('@/pages/projects/HerboraPage')),
 };
 
 export default function ProjectDetailPage() {

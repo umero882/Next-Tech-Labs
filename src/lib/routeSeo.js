@@ -38,6 +38,11 @@ export function sunnahHabitApp() {
   return projects.find((p) => p.id === 'sunnah-habit-tracker');
 }
 
+/** The Herbora project entry — the source of truth for store links + icon. */
+export function herboraApp() {
+  return projects.find((p) => p.id === 'herbora');
+}
+
 /**
  * MobileApplication JSON-LD for a project, or null when the entry is missing.
  *
@@ -115,6 +120,40 @@ export function sunnahHabitSeo() {
         { name: 'Home', path: '/' },
         { name: 'Projects', path: '/projects' },
         { name: 'Sunnah Habit Tracker', path: '/projects/sunnah-habit-tracker' },
+      ]),
+    ],
+  };
+}
+
+/**
+ * `/projects/herbora` — the app showcase page.
+ *
+ * The only app page with real 1200×630 social art (cropped from the App Store
+ * header), so link previews get the wide card instead of a cropped icon.
+ * EducationalApplication matches the store category: Herbora is deliberately
+ * listed under Education on both stores, never Medical.
+ */
+export function herboraSeo() {
+  const app = herboraApp();
+  return {
+    title: `Herbora — Medicinal Plant Identifier & Traditional Medicine App${SUFFIX}`,
+    description:
+      'Herbora is an iOS app for studying traditional plant medicine: identify a plant from a photo, see how five healing traditions use it, and read the evidence grade and research behind every claim.',
+    path: '/projects/herbora',
+    image: '/projects/herbora-og.jpg',
+    keywords: [
+      'medicinal plant identifier app',
+      'traditional medicine app',
+      'herbal medicine evidence',
+      'plant identification app',
+      'herbora app',
+    ],
+    jsonLd: [
+      appJsonLd(app, 'EducationalApplication'),
+      buildBreadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Projects', path: '/projects' },
+        { name: 'Herbora', path: '/projects/herbora' },
       ]),
     ],
   };
@@ -198,6 +237,7 @@ export function prerenderRoutes() {
   return [
     { path: '/projects/first-bite', seo: firstBiteSeo() },
     { path: '/projects/sunnah-habit-tracker', seo: sunnahHabitSeo() },
+    { path: '/projects/herbora', seo: herboraSeo() },
     { path: BLOG_BASE, seo: blogIndexSeo() },
     ...posts.map((p) => ({ path: postPath(p.slug), seo: blogPostSeo(p) })),
   ];
